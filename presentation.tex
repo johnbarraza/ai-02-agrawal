@@ -60,20 +60,26 @@
 \end{frame}
 
 \begin{frame}{2. Resultado principal: la U tiene condiciones}
-  \small
-  Con $p=\sqrt{se+\theta}$, $c=e$, $\Gamma=\gamma_0/(1-\delta\gamma)$, solución interior y $\alpha,\gamma_0,\gamma,s$ positivos e independientes:
+  \footnotesize
+  Tecnología: $p=\sqrt{se+\theta}$, $c=e$ y $\Gamma=\gamma_0/(1-\delta\gamma)$.
+
+  Supuestos: $\theta\geq0$, $\delta\gamma<1$; $\alpha,\gamma_0,\gamma,s$ positivos e independientes,
+  $\mu_i>3\sigma_i$; momentos finitos, $\operatorname{Var}(\Gamma/s)>0$ e interioridad común
+  $\theta<\alpha^2\Delta^2s^2/4$.
   \[
     V(\theta)=\Gamma\left(\frac{\alpha^2\Delta^2s}{4}+\frac{\theta}{s}\right),
     \qquad
     \frac{E[\Gamma^2]}{E[\Gamma]^2}<\mu_sE[1/s]. \tag{30}
   \]
 
-  \begin{block}{Proposición 3, y lo que realmente alcanza a probar (30)}
-    $E[V(\theta)]$ crece; $\operatorname{Var}[V(\theta)]$ es estrictamente convexa y tiene un mínimo único $\theta^*>0$.
-    El paper añade pendiente $>0$ en $\theta=1$; eso requiere además $\theta^*<1$.
+  \begin{block}{Enunciado de la Proposición 3}
+    La media crece. Bajo (30), el paper afirma pendiente de la varianza negativa en $0$,
+    positiva en $1$, y un mínimo único $\theta^*>0$.
   \end{block}
 
-  \textbf{Intuición en una frase:} $\theta/s$ favorece inicialmente a menor habilidad, pero $\Gamma$ amplifica heterogeneidad conforme aumenta la calidad de la herramienta.
+  \textbf{Auditoría:} (30) prueba el signo en $0$ y la convexidad; el signo en $1$ exige además $\theta^*<1$.
+
+  \textbf{Intuición:} $\theta/s$ favorece inicialmente a menor habilidad, pero $\Gamma$ amplifica heterogeneidad.
 \end{frame}
 
 \begin{frame}{3. Qué hice: separar tres afirmaciones}
