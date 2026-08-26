@@ -106,17 +106,17 @@
   \footnotesize Código exacto y notas: \texttt{analysis/variance\_check.py} y \texttt{notes/propositions.md}.
 \end{frame}
 
-\begin{frame}{4. Donde no le creí a la IA}
+\begin{frame}{4. Comprobación a mano: teorema de la envolvente}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.47\textwidth}
       \centering
-      \IfFileExists{hand/derivacion.jpg}{%
-        \includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{hand/derivacion.jpg}%
+      \IfFileExists{hand/derivacion.pdf}{%
+        \includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{hand/derivacion.pdf}%
       }{%
         \fcolorbox{NBERred}{Soft}{%
           \parbox[c][0.55\textheight][c]{0.88\linewidth}{\centering
-            \textbf{Falta la evidencia humana}\\[0.7em]
-            Añadir\\\texttt{hand/derivacion.jpg}\\[0.7em]
+            \textbf{Falta la derivación a mano}\\[0.7em]
+            Añadir\\\texttt{hand/derivacion.pdf}\\[0.7em]
             y recompilar.
           }%
         }%
@@ -124,19 +124,19 @@
     \end{column}
     \begin{column}{0.50\textwidth}
       \small
-      \textbf{Respuesta a verificar:} “la varianza es U-shaped en el nivel de IA”.
+      \textbf{Afirmación de la IA:} al derivar $M^*$ respecto de $\alpha$ no hay que calcular cómo cambia $e^*$: el efecto indirecto desaparece por la FOC.
 
-      \vspace{0.6em}
-      \textbf{Veredicto: incorrecta sin condiciones.}
+      \vspace{0.5em}
+      \textbf{Veredicto: correcta, con una salvedad.}
 
       \begin{itemize}
-        \item Objeto correcto: $\operatorname{Var}[V(\theta)]$, no la varianza del beneficio.
-        \item (30) da pendiente inicial negativa y convexidad.
-        \item El signo positivo en $\theta=1$ necesita $\theta^*<1$, condición omitida en (32).
+        \item Envolvente: $\dfrac{dM^*}{d\alpha}=\dfrac{\partial M}{\partial\alpha}=\Delta\,p(se^*;\theta)$; el término indirecto muere porque $\left.\partial M/\partial e\right|_{e=e^*}=0$, \emph{no} porque $\partial e^*/\partial\alpha=0$.
+        \item Beneficio de adoptar (Prop. 2): $V_0(1)-V_0(0)=\Gamma\left[M^*(1,\alpha)-M^*(0,\alpha)\right]$.
+        \item Luego $\dfrac{\partial\left(V_0(1)-V_0(0)\right)}{\partial\alpha}=\Gamma\Delta\left[p(se^*(1);1)-p(se^*(0);0)\right]$.
       \end{itemize}
 
-      \vspace{0.4em}
-      \textbf{Razón:} el contraejemplo satisface los supuestos y mantiene pendiente negativa en 1.
+      \vspace{0.3em}
+      \textbf{Salvedad:} el signo no es automático; exige $p(se^*(1);1)\geq p(se^*(0);0)$.
     \end{column}
   \end{columns}
 \end{frame}
