@@ -1,0 +1,144 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+\definecolor{NBERred}{RGB}{133,35,45}
+\definecolor{Ink}{RGB}{35,40,48}
+\definecolor{Soft}{RGB}{245,242,238}
+\setbeamercolor{structure}{fg=NBERred}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{block title}{fg=white,bg=NBERred}
+\setbeamercolor{block body}{fg=Ink,bg=Soft}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+  \begin{beamercolorbox}[wd=.82\paperwidth,ht=2.6ex,dp=1.1ex,leftskip=1em]{author in head/foot}%
+    Agrawal, Gans \& Goldfarb (2025)
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.18\paperwidth,ht=2.6ex,dp=1.1ex,center]{date in head/foot}%
+    \insertframenumber/\inserttotalframenumber
+  \end{beamercolorbox}}
+}
+
+\title{The Economics of Bicycles for the Mind}
+\subtitle{Esfuerzo, productividad y una condición faltante en la varianza}
+\author{John Barraza}
+\institute{Modelamiento de Economía con IA}
+\date{25 de agosto de 2026}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+  \vspace{-0.8em}
+  \centering
+  \small\url{https://github.com/johnbarraza/ai-02-agrawal}
+\end{frame}
+
+\begin{frame}{1. El paper: una herramienta sustituye esfuerzo}
+  \textbf{Pregunta.} ¿Cómo cambia una herramienta cognitiva el esfuerzo, la productividad y la desigualdad cuando habilidad y juicio son heterogéneos?
+
+  \begin{block}{Problema del agente, condicional a detectar una oportunidad}
+    \[
+      e_t^*(\theta)\in\arg\max_{e_t\geq0}
+      \underbrace{\alpha\Delta p(se_t;\theta)-c(e_t;\theta)}_{M(e_t;\theta)},
+      \qquad
+      s\alpha\Delta p'(se_t^*;\theta)=c'(e_t^*;\theta).
+    \]
+  \end{block}
+
+  \small
+  $p$ creciente/cóncava, $c$ creciente/convexa, $p\in[0,1]$. Una herramienta eleva $p$ o reduce $c$, y hace caer $p'/c'$ con $\theta$.
+
+  \vspace{0.4em}
+  \textbf{Mecanismo:} mejora directa + sustitución marginal $\Rightarrow$ menos esfuerzo óptimo, pero mayor valor esperado (Prop. 1).
+\end{frame}
+
+\begin{frame}{2. Resultado principal: la U tiene condiciones}
+  \footnotesize
+  Tecnología: $p=\sqrt{se+\theta}$, $c=e$ y $\Gamma=\gamma_0/(1-\delta\gamma)$.
+
+  Supuestos: $\theta\geq0$, $\delta\gamma<1$; $\alpha,\gamma_0,\gamma,s$ positivos e independientes,
+  $\mu_i>3\sigma_i$; momentos finitos, $\operatorname{Var}(\Gamma/s)>0$ e interioridad común
+  $\theta<\alpha^2\Delta^2s^2/4$.
+  \[
+    V(\theta)=\Gamma\left(\frac{\alpha^2\Delta^2s}{4}+\frac{\theta}{s}\right),
+    \qquad
+    \frac{E[\Gamma^2]}{E[\Gamma]^2}<\mu_sE[1/s]. \tag{30}
+  \]
+
+  \begin{block}{Enunciado de la Proposición 3}
+    La media crece. Bajo (30), el paper afirma pendiente de la varianza negativa en $0$,
+    positiva en $1$, y un mínimo único $\theta^*>0$.
+  \end{block}
+
+  \textbf{Auditoría:} (30) prueba el signo en $0$ y la convexidad; el signo en $1$ exige además $\theta^*<1$.
+
+  \textbf{Intuición:} $\theta/s$ favorece inicialmente a menor habilidad, pero $\Gamma$ amplifica heterogeneidad.
+\end{frame}
+
+\begin{frame}{3. Qué hice: separar tres afirmaciones}
+  \small
+  \begin{enumerate}
+    \item Derivé
+    \[
+      \frac{d\operatorname{Var}[V(\theta)]}{d\theta}
+      =a_0+2\theta\operatorname{Var}(\Gamma/s),
+      \quad (30)\Longleftrightarrow a_0<0.
+    \]
+    \item Construí un contraejemplo reproducible: $\Gamma=\alpha=1$, $\Delta=3$, $s\in\{0.9,1.1\}$. Cumple (30) e interioridad, pero
+    \[
+      \theta^*=2.228>1,\qquad
+      \left.\frac{d\operatorname{Var}(V)}{d\theta}\right|_{\theta=1}<0.
+    \]
+    \item Separé el beneficio individual:
+    \[
+      B(\theta)=V(\theta)-V(0)=\theta\Gamma/s,\quad
+      \operatorname{Var}[B(\theta)]=\theta^2\operatorname{Var}(\Gamma/s),
+    \]
+    que es monótono, no U-shaped.
+  \end{enumerate}
+  \footnotesize Código exacto y notas: \texttt{analysis/variance\_check.py} y \texttt{notes/propositions.md}.
+\end{frame}
+
+\begin{frame}{4. Comprobación a mano: teorema de la envolvente}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \centering
+      \IfFileExists{hand/derivacion.pdf}{%
+        \includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{hand/derivacion.pdf}%
+      }{%
+        \fcolorbox{NBERred}{Soft}{%
+          \parbox[c][0.55\textheight][c]{0.88\linewidth}{\centering
+            \textbf{Falta la derivación a mano}\\[0.7em]
+            Añadir\\\texttt{hand/derivacion.pdf}\\[0.7em]
+            y recompilar.
+          }%
+        }%
+      }
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \small
+      \textbf{Afirmación de la IA:} al derivar $M^*$ respecto de $\alpha$ no hay que calcular cómo cambia $e^*$: el efecto indirecto desaparece por la FOC.
+
+      \vspace{0.5em}
+      \textbf{Veredicto: correcta, con una salvedad.}
+
+      \begin{itemize}
+        \item Envolvente: $\dfrac{dM^*}{d\alpha}=\dfrac{\partial M}{\partial\alpha}=\Delta\,p(se^*;\theta)$; el término indirecto muere porque $\left.\partial M/\partial e\right|_{e=e^*}=0$, \emph{no} porque $\partial e^*/\partial\alpha=0$.
+        \item Beneficio de adoptar (Prop. 2): $V_0(1)-V_0(0)=\Gamma\left[M^*(1,\alpha)-M^*(0,\alpha)\right]$.
+        \item Luego $\dfrac{\partial\left(V_0(1)-V_0(0)\right)}{\partial\alpha}=\Gamma\Delta\left[p(se^*(1);1)-p(se^*(0);0)\right]$.
+      \end{itemize}
+
+      \vspace{0.3em}
+      \textbf{Salvedad:} el signo no es automático; exige $p(se^*(1);1)\geq p(se^*(0);0)$.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}

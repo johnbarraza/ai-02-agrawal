@@ -1,0 +1,18 @@
+# Local copy of the assigned paper (not part of the submission)
+paper/
+
+# LaTeX build products; the required PDF is explicitly unignored
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
+!presentation.pdf
+
+# Python
+__pycache__/
+*.pyc
